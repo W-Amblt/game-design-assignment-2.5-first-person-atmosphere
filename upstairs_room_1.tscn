@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://dvdlp21ruxt1b"]
+
+[ext_resource type="PackedScene" uid="uid://dya1tgdglrhb1" path="res://player_cursor.tscn" id="1_fn56m"]
+[ext_resource type="PackedScene" uid="uid://b7tflr2sj4cdx" path="res://hud.tscn" id="2_q8hc8"]
+[ext_resource type="Texture2D" uid="uid://cym2r4u7hrwwu" path="res://assets/upstairsR1.png" id="3_1hyhl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1hyhl"]
+size = Vector2(332, 148.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fn56m"]
+size = Vector2(169, 298.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q8hc8"]
+size = Vector2(266, 135.5)
+
+[node name="UpstairsRoom1" type="Node" unique_id=154825334]
+
+[node name="PlayerCursor" parent="." unique_id=1595748308 instance=ExtResource("1_fn56m")]
+
+[node name="HUD" parent="." unique_id=1458600204 instance=ExtResource("2_q8hc8")]
+
+[node name="Background" type="Area2D" parent="." unique_id=221025919]
+
+[node name="BG" type="Sprite2D" parent="Background" unique_id=315880013]
+z_index = -1
+position = Vector2(640.74994, 297)
+scale = Vector2(1.8477632, 1.9932886)
+texture = ExtResource("3_1hyhl")
+
+[node name="InteractStairsD" type="Area2D" parent="Background" unique_id=545394630]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Background/InteractStairsD" unique_id=552122914]
+position = Vector2(1043, 517.375)
+shape = SubResource("RectangleShape2D_1hyhl")
+
+[node name="InteractDoor" type="Area2D" parent="Background" unique_id=294750689]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Background/InteractDoor" unique_id=938741714]
+position = Vector2(155, 349.25)
+shape = SubResource("RectangleShape2D_fn56m")
+
+[node name="InteractBDoor" type="Area2D" parent="Background" unique_id=940765587]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Background/InteractBDoor" unique_id=1628594274]
+position = Vector2(563, 298.75)
+shape = SubResource("RectangleShape2D_q8hc8")

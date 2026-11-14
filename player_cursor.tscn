@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://dya1tgdglrhb1"]
+
+[ext_resource type="Texture2D" uid="uid://dtwudhff0bdtf" path="res://assets/cursor.png" id="1_et1q3"]
+[ext_resource type="Script" uid="uid://btbqleylym82c" path="res://player_cursor.gd" id="1_jon2d"]
+[ext_resource type="Script" uid="uid://c0nh0rtvaqgul" path="res://animated_sprite_2d.gd" id="3_qdaxt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_et1q3"]
+atlas = ExtResource("1_et1q3")
+region = Rect2(32, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jon2d"]
+atlas = ExtResource("1_et1q3")
+region = Rect2(0, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qdaxt"]
+atlas = ExtResource("1_et1q3")
+region = Rect2(7, 196, 19, 19)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jon2d"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_et1q3")
+}],
+"loop": true,
+"name": &"clickable",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jon2d")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"go_down",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"go_left",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"go_right",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"go_up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qdaxt")
+}],
+"loop": true,
+"name": &"locked",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qdaxt"]
+radius = 34.0147
+
+[node name="PlayerCursor" type="Node" unique_id=1595748308]
+script = ExtResource("1_jon2d")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=307544531]
+position = Vector2(-4, 11)
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Area2D" unique_id=1758814741]
+position = Vector2(-9, -25)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_jon2d")
+animation = &"go_down"
+autoplay = "default"
+script = ExtResource("3_qdaxt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=914166033]
+position = Vector2(2, 1)
+shape = SubResource("CircleShape2D_qdaxt")
+metadata/_edit_group_ = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1137663688]
+
+[connection signal="animate_cursor" from="." to="Area2D/AnimatedSprite2D" method="change_cursor"]

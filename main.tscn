@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://bnobf8k82uyx5"]
+
+[ext_resource type="PackedScene" uid="uid://dya1tgdglrhb1" path="res://player_cursor.tscn" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://blfn27qf03ay5" path="res://assets/room1.png" id="2_lquwl"]
+[ext_resource type="Script" uid="uid://dloq8bopypy8l" path="res://intereactables.gd" id="3_1bvp3"]
+[ext_resource type="Script" uid="uid://crbywx8le23qi" path="res://interactable_door.gd" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://b7tflr2sj4cdx" path="res://hud.tscn" id="5_lquwl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h2yge"]
+size = Vector2(129, 123)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1bvp3"]
+size = Vector2(137, 158)
+
+[node name="Main" type="Node" unique_id=1571294243]
+
+[node name="PlayerCursor" parent="." unique_id=1595748308 instance=ExtResource("1_ig7tw")]
+
+[node name="Background" type="Area2D" parent="." unique_id=1144171882]
+
+[node name="Intereactable" type="Area2D" parent="Background" unique_id=174769855]
+position = Vector2(591, 356)
+script = ExtResource("3_1bvp3")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Background/Intereactable" unique_id=1101081487]
+position = Vector2(258.5, 28.5)
+shape = SubResource("RectangleShape2D_h2yge")
+
+[node name="InteractableDoor" type="Area2D" parent="Background" unique_id=1258501706]
+script = ExtResource("4_1bvp3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Background/InteractableDoor" unique_id=439957852]
+position = Vector2(599.5, 348)
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="BG" type="Sprite2D" parent="Background" unique_id=240881855]
+z_index = -1
+position = Vector2(639.00006, 297.17593)
+scale = Vector2(1.8420411, 2.0011847)
+texture = ExtResource("2_lquwl")
+
+[node name="HUD" parent="." unique_id=1458600204 instance=ExtResource("5_lquwl")]
+
+[connection signal="interact" from="Background/Intereactable" to="PlayerCursor" method="_on_intereactable_interact"]
+[connection signal="mouse_entered" from="Background/Intereactable" to="Background/Intereactable" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Background/Intereactable" to="Background/Intereactable" method="_on_mouse_exited"]
+[connection signal="interact" from="Background/InteractableDoor" to="PlayerCursor" method="_on_intereactable_interact"]
+[connection signal="mouse_clicked" from="Background/InteractableDoor" to="PlayerCursor" method="mouse_clicked"]
+[connection signal="mouse_entered" from="Background/InteractableDoor" to="Background/InteractableDoor" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Background/InteractableDoor" to="Background/InteractableDoor" method="_on_mouse_exited"]

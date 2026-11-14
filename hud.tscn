@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://b7tflr2sj4cdx"]
+
+[ext_resource type="Texture2D" uid="uid://uqvnmdil8rr" path="res://assets/hud.png" id="1_37p78"]
+
+[node name="HUD" type="Node" unique_id=1458600204]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1014692556]
+position = Vector2(640, 657)
+texture = ExtResource("1_37p78")
+
+[node name="MsgBox" type="Label" parent="." unique_id=1018639318]
+offset_left = 447.0
+offset_top = 627.0
+offset_right = 761.0
+offset_bottom = 697.0
+text = "Ready."
+
+[node name="Label" type="Label" parent="." unique_id=616870203]
+offset_left = 1187.0
+offset_top = 597.0
+offset_right = 1266.0
+offset_bottom = 685.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+theme_override_constants/shadow_outline_size = 16
+theme_override_font_sizes/font_size = 64
+text = "0"
+
+[node name="ClickLabel" type="Label" parent="." unique_id=775681317]
+offset_left = 921.0
+offset_top = 597.0
+offset_right = 1104.0
+offset_bottom = 685.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 64
+text = "Clicks"

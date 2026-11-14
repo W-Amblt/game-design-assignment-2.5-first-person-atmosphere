@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://dkrq6mlytstw8"]
+
+[ext_resource type="PackedScene" uid="uid://dya1tgdglrhb1" path="res://player_cursor.tscn" id="1_snx3q"]
+[ext_resource type="PackedScene" uid="uid://b7tflr2sj4cdx" path="res://hud.tscn" id="2_534we"]
+[ext_resource type="Texture2D" uid="uid://b616gk561dhba" path="res://assets/room3.png" id="3_tb7r0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_snx3q"]
+size = Vector2(150.5, 247)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_534we"]
+height = 62.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tb7r0"]
+size = Vector2(386, 289)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bot3n"]
+size = Vector2(24, 35)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kqys3"]
+radius = 17.464249
+
+[node name="Room3" type="Node" unique_id=18336313]
+
+[node name="PlayerCursor" parent="." unique_id=1595748308 instance=ExtResource("1_snx3q")]
+
+[node name="HUD" parent="." unique_id=1458600204 instance=ExtResource("2_534we")]
+
+[node name="BG" type="Area2D" parent="." unique_id=1250547420]
+
+[node name="Sprite2D" type="Sprite2D" parent="BG" unique_id=234235552]
+z_index = -1
+position = Vector2(640, 298.5)
+scale = Vector2(1.8499279, 1.9966443)
+texture = ExtResource("3_tb7r0")
+
+[node name="InteractDoor" type="Area2D" parent="BG" unique_id=513082932]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BG/InteractDoor" unique_id=1091699580]
+position = Vector2(1177.75, 388.5)
+shape = SubResource("RectangleShape2D_snx3q")
+
+[node name="InteractCandle" type="Area2D" parent="BG" unique_id=895139925]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BG/InteractCandle" unique_id=1313797189]
+position = Vector2(762, 265)
+shape = SubResource("CapsuleShape2D_534we")
+
+[node name="InteractGraffiti" type="Area2D" parent="BG" unique_id=1342601519]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BG/InteractGraffiti" unique_id=1709419347]
+position = Vector2(310, 233.5)
+shape = SubResource("RectangleShape2D_tb7r0")
+
+[node name="InteractNum" type="Area2D" parent="BG" unique_id=188887363]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BG/InteractNum" unique_id=660554962]
+position = Vector2(695, 274.5)
+shape = SubResource("RectangleShape2D_bot3n")
+
+[node name="InteractHole" type="Area2D" parent="BG" unique_id=337894977]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BG/InteractHole" unique_id=893443197]
+position = Vector2(461, 520)
+shape = SubResource("CircleShape2D_kqys3")
